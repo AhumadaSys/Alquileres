@@ -3,6 +3,8 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRouter from "./routers/auth.js";
 import inquilinosRouter from "./routers/inquilinos.js";
+import propiedadesRouter from "./routers/propiedades.js";
+import alquileresRouter from "./routers/alquileres.js";
 
 
 const app = express();
@@ -39,7 +41,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/inquilinos", inquilinosRouter);
-
+app.use("/api/propiedades", propiedadesRouter);
+app.use("/api/alquileres", alquileresRouter);
 
 // 404
 app.use((req, res) => {

@@ -102,10 +102,17 @@ router.patch("/:id", validarId, validarCambios, (req, res, next) => {
 });
 
 // Eliminar (los teléfonos se borran solos por ON DELETE CASCADE)
-router.delete("/:id", validarId, (req, res) => {
-  const { changes } = db.prepare("DELETE FROM inquilinos WHERE id = ?").run(req.id);
-  if (changes === 0) return res.status(404).json({ error: "Inquilino no encontrado" });
-  res.status(204).end();
+router.delete("/:id", validarId, (req, res, next) => {
+  try {
+    const { changes } = db.prepare("DELETE FROM inquilinos WHERE id = ?").run(req.id);
+    if (changes === 0) return res.status(404).json({ error: "Inquilino no encontrado" });
+    res.status(204).end();
+  } catch (err) {
+    if (err.code === "SQLITE_CONSTRAINT_FOREIGNKEY") {
+      return res.status(409).json({ error: "No se puede eliminar: el inquilino tiene alquileres registrados" });
+    }
+    next(err);
+  }
 });
 
 export default router;

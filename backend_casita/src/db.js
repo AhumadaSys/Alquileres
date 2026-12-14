@@ -28,4 +28,32 @@ db.exec(`
   );
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS propiedades (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre      TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    capacidad   INTEGER NOT NULL CHECK (capacidad >= 1),
+    descripcion TEXT NOT NULL
+  );
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS alquileres (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    propiedad_id      INTEGER NOT NULL REFERENCES propiedades(id) ON DELETE RESTRICT,
+    inquilino_id      INTEGER NOT NULL REFERENCES inquilinos(id) ON DELETE RESTRICT,
+    cantidad_personas INTEGER NOT NULL CHECK (cantidad_personas >= 1),
+    descripcion       TEXT,
+    precio_total      REAL NOT NULL CHECK (precio_total >= 0),
+    sena              REAL NOT NULL DEFAULT 0 CHECK (sena >= 0),
+    fecha_ingreso     TEXT NOT NULL,
+    fecha_egreso      TEXT NOT NULL,
+    CHECK (fecha_egreso > fecha_ingreso),
+    CHECK (sena <= precio_total)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_alquileres_propiedad_fechas
+    ON alquileres (propiedad_id, fecha_ingreso, fecha_egreso);
+`);
+
 export default db;
