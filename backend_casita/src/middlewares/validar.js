@@ -45,7 +45,6 @@ const REGLAS_INQUILINO = {
       return c ? { valor: c } : { error: `calificacion debe ser una de: ${CALIFICACIONES.join(", ")}` };
     },
   },
-  cantidad_personas: enteroObligatorio("cantidad_personas", 1, 100),
   telefonos: {
     obligatorio: true,
     validar: (v) => {

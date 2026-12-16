@@ -89,8 +89,15 @@ router.get("/disponibilidad", (req, res) => {
   if (!db.prepare("SELECT 1 FROM propiedades WHERE id = ?").get(propiedadId)) {
     return res.status(404).json({ error: "Propiedad no encontrada" });
   }
+    let excluirId = 0;
+  if (req.query.excluir_id !== undefined) {
+    excluirId = Number(req.query.excluir_id);
+    if (!Number.isInteger(excluirId) || excluirId <= 0) {
+      return res.status(400).json({ error: "excluir_id inválido" });
+    }
+  }
 
-  const conflictos = buscarConflictos(propiedadId, ingreso, egreso);
+    const conflictos = buscarConflictos(propiedadId, ingreso, egreso, excluirId);
   res.json({
     disponible: conflictos.length === 0,
     fecha_ingreso: ingreso,

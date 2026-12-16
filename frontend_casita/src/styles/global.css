@@ -453,3 +453,300 @@ textarea {
   background: #fff4d6;
   color: #8a5a00;
 }
+
+/* ---------- Pestañas de propiedades ---------- */
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.pestana {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  background: var(--color-fondo);
+}
+
+.pestana--activa {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  color: #fff;
+}
+
+.pestana--activa:hover {
+  background: var(--color-primario-oscuro);
+}
+
+/* ---------- Calendario ---------- */
+.calendario__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.calendario__cabecera h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.calendario__semana,
+.calendario__grilla {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.calendario__semana {
+  margin-bottom: 3px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.dia {
+  position: relative;
+  min-height: 72px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--am) 50%, var(--pm) 50%);
+  text-align: left;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.dia:hover {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 1px var(--color-primario);
+}
+
+.dia--fuera {
+  opacity: 0.5;
+}
+
+.dia--hoy {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.dia__numero {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dia__etiqueta {
+  position: absolute;
+  right: 5px;
+  bottom: 3px;
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.calendario__ayuda {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+@media (max-width: 640px) {
+  .dia {
+    min-height: 54px;
+    padding: 2px 4px;
+  }
+
+  .dia__etiqueta {
+    font-size: 0.6rem;
+  }
+}
+
+/* ---------- Lista de alquileres ---------- */
+.subtitulo {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.lista-alquileres {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alquiler-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 1rem;
+}
+
+.alquiler-item__color {
+  width: 10px;
+  align-self: stretch;
+  border-radius: 5px;
+}
+
+.alquiler-item__datos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 220px;
+  font-size: 0.9rem;
+}
+
+.alquiler-item__desc {
+  color: var(--color-texto-suave);
+  white-space: pre-line;
+}
+
+.saldo {
+  color: #1e6a43;
+}
+
+.saldo--pendiente {
+  color: #8a5a00;
+}
+
+/* ---------- Formulario de alquiler ---------- */
+.modal--ancho {
+  width: min(680px, calc(100% - 2rem));
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.grupo legend {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.grupo select,
+.grupo .buscador {
+  max-width: none;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.segmentado {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmentado button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  background: #fff;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.segmentado button + button {
+  border-left: 1px solid var(--color-borde);
+}
+
+.segmentado button.activo {
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.segmentado button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fecha-hora {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.fecha-hora input {
+  min-width: 0;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.fecha-hora input[type="date"] {
+  flex: 1;
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.disp {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.disp p {
+  margin: 0;
+}
+
+.disp ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.disp--ok {
+  background: #e1f3e8;
+  color: #1e6a43;
+}
+
+.disp--no {
+  background: #fdecea;
+  color: var(--color-peligro);
+}
+
+.disp--info {
+  background: #eef1f4;
+  color: var(--color-texto-suave);
+}
+
+.saldo-resumen {
+  margin: 0;
+  color: #1e6a43;
+}
+
+.saldo-resumen--pendiente {
+  color: #8a5a00;
+}

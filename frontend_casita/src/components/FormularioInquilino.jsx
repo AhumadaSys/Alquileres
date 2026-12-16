@@ -14,7 +14,6 @@ export default function FormularioInquilino({ inicial, textoBoton, onGuardar, on
   const [telefonos, setTelefonos] = useState(() =>
     (inicial?.telefonos?.length ? inicial.telefonos : [""]).map(nuevoTelefono)
   );
-  const [cantidad, setCantidad] = useState(String(inicial?.cantidad_personas ?? 1));
   const [calificacion, setCalificacion] = useState(inicial?.calificacion ?? "Buena");
   const [nota, setNota] = useState(inicial?.nota ?? "");
   const [error, setError] = useState(null);
@@ -34,7 +33,6 @@ export default function FormularioInquilino({ inicial, textoBoton, onGuardar, on
         nombre: nombre.trim(),
         apellido: apellido.trim(),
         telefonos: telefonos.map((t) => t.valor.trim()).filter(Boolean),
-        cantidad_personas: Number(cantidad),
         calificacion,
         nota: nota.trim(),
       });
@@ -105,30 +103,16 @@ export default function FormularioInquilino({ inicial, textoBoton, onGuardar, on
         )}
       </div>
 
-      <div className="formulario__fila">
-        <label className="campo">
-          Cantidad total de personas
-          <input
-            type="number"
-            value={cantidad}
-            onChange={(e) => setCantidad(e.target.value)}
-            min={1}
-            max={100}
-            required
-          />
-        </label>
-
-        <label className="campo">
-          Calificación
-          <select value={calificacion} onChange={(e) => setCalificacion(e.target.value)}>
-            {CALIFICACIONES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+<label className="campo">
+  Calificación
+  <select value={calificacion} onChange={(e) => setCalificacion(e.target.value)}>
+    {CALIFICACIONES.map((c) => (
+      <option key={c} value={c}>
+        {c}
+      </option>
+    ))}
+  </select>
+</label>
 
       <label className="campo">
         Nota (opcional)

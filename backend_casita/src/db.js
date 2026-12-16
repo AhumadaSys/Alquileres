@@ -11,13 +11,12 @@ db.pragma("foreign_keys = ON");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS inquilinos (
-    id                INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre            TEXT NOT NULL,
-    apellido          TEXT NOT NULL,
-    nota              TEXT,
-    calificacion      TEXT NOT NULL
-                      CHECK (calificacion IN ('Mala', 'Buena', 'Excelente', 'Revisión')),
-    cantidad_personas INTEGER NOT NULL CHECK (cantidad_personas >= 1)
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre       TEXT NOT NULL,
+    apellido     TEXT NOT NULL,
+    nota         TEXT,
+    calificacion TEXT NOT NULL
+                 CHECK (calificacion IN ('Mala', 'Buena', 'Excelente', 'Revisión'))
   );
 
   CREATE TABLE IF NOT EXISTS inquilino_telefonos (
@@ -27,6 +26,12 @@ db.exec(`
     UNIQUE (inquilino_id, telefono)
   );
 `);
+
+// Migración: la cantidad de personas pasó a vivir en cada alquiler
+const columnasInquilinos = db.prepare("PRAGMA table_info(inquilinos)").all();
+if (columnasInquilinos.some((c) => c.name === "cantidad_personas")) {
+  db.exec("ALTER TABLE inquilinos DROP COLUMN cantidad_personas");
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS propiedades (

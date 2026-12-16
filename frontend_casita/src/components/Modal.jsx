@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export default function Modal({ titulo, onCerrar, children }) {
+export default function Modal({ titulo, onCerrar, ancho = false, children }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -11,7 +11,7 @@ export default function Modal({ titulo, onCerrar, children }) {
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={`modal${ancho ? " modal--ancho" : ""}`}
       onClose={onCerrar}
       onClick={(e) => {
         // Clic en el fondo oscuro: cierra

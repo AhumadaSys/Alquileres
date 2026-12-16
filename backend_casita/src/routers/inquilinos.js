@@ -7,8 +7,8 @@ const router = Router();
 router.use(requireAuth);
 
 const insertarInquilino = db.prepare(
-  `INSERT INTO inquilinos (nombre, apellido, nota, calificacion, cantidad_personas)
-   VALUES (@nombre, @apellido, @nota, @calificacion, @cantidad_personas)`
+  `INSERT INTO inquilinos (nombre, apellido, nota, calificacion)
+   VALUES (@nombre, @apellido, @nota, @calificacion)`
 );
 const insertarTelefono = db.prepare(
   "INSERT INTO inquilino_telefonos (inquilino_id, telefono) VALUES (?, ?)"

@@ -105,7 +105,6 @@ export default function Inquilinos() {
               <tr>
                 <th>Inquilino</th>
                 <th>Teléfonos</th>
-                <th>Personas</th>
                 <th>Calificación</th>
                 <th>Nota</th>
                 <th></th>
@@ -124,7 +123,6 @@ export default function Inquilinos() {
                       <div key={t}>{t}</div>
                     ))}
                   </td>
-                  <td>{i.cantidad_personas}</td>
                   <td>
                     <span className={claseCalificacion(i.calificacion)}>{i.calificacion}</span>
                   </td>
