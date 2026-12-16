@@ -6,6 +6,8 @@ import Login from "./pages/Login.jsx";
 import Calendario from "./pages/Calendario.jsx";
 import Propiedades from "./pages/Propiedades.jsx";
 import Inquilinos from "./pages/Inquilinos.jsx";
+import Estadisticas from "./pages/Estadisticas.jsx";
+import Configuracion from "./pages/Configuracion.jsx";
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
             <Route path="calendario" element={<Calendario />} />
             <Route path="propiedades" element={<Propiedades />} />
             <Route path="inquilinos" element={<Inquilinos />} />
+            <Route path="estadisticas" element={<Estadisticas />} />
+            <Route path="configuracion" element={<Configuracion />} />
           </Route>
         </Route>
 

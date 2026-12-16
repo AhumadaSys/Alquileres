@@ -40,3 +40,8 @@ const formatoDinero = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 2,
 });
 export const dinero = (n) => formatoDinero.format(n);
+
+export const MESES = [
+  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+];

@@ -750,3 +750,114 @@ textarea {
 .saldo-resumen--pendiente {
   color: #8a5a00;
 }
+/* ---------- Estadísticas ---------- */
+.selector-anio {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.resumen__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem;
+}
+
+.resumen__item span {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.resumen__item strong {
+  font-size: 1.2rem;
+}
+
+.subtitulo--primero {
+  margin-top: 0;
+}
+
+.tabla-estadisticas {
+  margin-top: 1rem;
+}
+
+.tabla .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla .col-propiedad {
+  color: var(--color-texto-suave);
+}
+
+.tabla tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-borde);
+  border-bottom: none;
+}
+
+.fila--vacia td {
+  color: var(--color-texto-suave);
+  opacity: 0.7;
+}
+
+.tarjeta + .ayuda,
+.tabla-estadisticas + .ayuda {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Gráfico de barras ---------- */
+.grafico {
+  display: flex;
+  gap: 0.4rem;
+  height: 200px;
+}
+
+.grafico__columna {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.grafico__zona {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.grafico__barra {
+  width: 100%;
+  min-height: 2px;
+  background: var(--color-primario);
+  border-radius: 4px 4px 0 0;
+}
+
+.grafico__columna:hover .grafico__barra {
+  background: var(--color-primario-oscuro);
+}
+
+.grafico__etiqueta {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--color-texto-suave);
+}
+/* ---------- Configuración ---------- */
+.configuracion {
+  max-width: 480px;
+}
+
+.configuracion__titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}

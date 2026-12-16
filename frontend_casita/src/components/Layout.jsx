@@ -13,6 +13,8 @@ export default function Layout() {
           <NavLink to="/calendario">Calendario</NavLink>
           <NavLink to="/propiedades">Propiedades</NavLink>
           <NavLink to="/inquilinos">Inquilinos</NavLink>
+          <NavLink to="/estadisticas">Estadísticas</NavLink>
+          <NavLink to="/configuracion">Configuración</NavLink>
         </nav>
 
         <div className="layout__usuario">

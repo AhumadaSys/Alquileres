@@ -5,6 +5,7 @@ import authRouter from "./routers/auth.js";
 import inquilinosRouter from "./routers/inquilinos.js";
 import propiedadesRouter from "./routers/propiedades.js";
 import alquileresRouter from "./routers/alquileres.js";
+import estadisticasRouter from "./routers/estadisticas.js";
 
 
 const app = express();
@@ -43,6 +44,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/inquilinos", inquilinosRouter);
 app.use("/api/propiedades", propiedadesRouter);
 app.use("/api/alquileres", alquileresRouter);
+app.use("/api/estadisticas", estadisticasRouter);
 
 // 404
 app.use((req, res) => {

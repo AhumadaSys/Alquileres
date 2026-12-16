@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { ADMIN_USER, ADMIN_PASSWORD_HASH } from "./config.js";
 
 const dbPath = process.env.DB_PATH ?? "./data/alquileres.db";
 mkdirSync(dirname(dbPath), { recursive: true });
@@ -60,5 +61,26 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_alquileres_propiedad_fechas
     ON alquileres (propiedad_id, fecha_ingreso, fecha_egreso);
 `);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS administrador (
+    id            INTEGER PRIMARY KEY CHECK (id = 1),
+    usuario       TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    version       INTEGER NOT NULL DEFAULT 1
+  );
+`);
+
+// Usuario inicial: se toma del .env solo si la tabla está vacía
+if (!db.prepare("SELECT 1 FROM administrador").get()) {
+  if (!ADMIN_USER || !ADMIN_PASSWORD_HASH) {
+    throw new Error("Faltan ADMIN_USER y ADMIN_PASSWORD_HASH en el .env para crear el usuario inicial");
+  }
+  db.prepare("INSERT INTO administrador (id, usuario, password_hash) VALUES (1, ?, ?)").run(
+    ADMIN_USER,
+    ADMIN_PASSWORD_HASH
+  );
+}
+
 
 export default db;
