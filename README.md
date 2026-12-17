@@ -185,6 +185,15 @@ npm run dev
 
 Abrí **http://localhost:5173**. El frontend envía las llamadas a `/api/...` y Vite las reenvía al backend en el puerto 3000 (configurado en `vite.config.js`), por lo que el navegador siempre habla con un único origen y la cookie de sesión funciona sin configuración extra.
 
+---
+Si va lento al usar en otros dispositivos (por ejemplo al conectarte desde el celu)
+```bash
+cd frontend_casita
+npm run build
+npm run preview
+```
+
+Y abrí http://192.168.100.80:4173. 
 ### 4. Primer ingreso
 
 Ingresá con el `ADMIN_USER` del `.env` y la contraseña con la que generaste el hash. Desde ese momento, el usuario y la contraseña quedan guardados en la base de datos y se administran desde la pantalla **Configuración** (ver [Usuario y contraseña](#usuario-y-contraseña)).
